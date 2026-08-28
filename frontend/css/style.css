@@ -1,0 +1,250 @@
+/* ===== Variables y reset ===== */
+:root {
+    --bg-principal: #0f1729;
+    --bg-tarjeta: #1a2540;
+    --bg-tarjeta-clara: #223055;
+    --azul: #3b82f6;
+    --verde: #22c55e;
+    --amarillo: #eab308;
+    --rojo: #ef4444;
+    --texto-claro: #f1f5f9;
+    --texto-apagado: #94a3b8;
+    --borde: #2c3a5e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-principal);
+    color: var(--texto-claro);
+    min-height: 100vh;
+}
+
+/* ===== Login / Registro ===== */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.auth-card h1 { text-align: center; margin-bottom: 6px; font-size: 1.6rem; }
+.subtitle { text-align: center; color: var(--texto-apagado); margin-bottom: 24px; }
+
+form label { display: block; font-size: 0.85rem; margin: 14px 0 6px; color: var(--texto-apagado); }
+
+form input, form select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg-tarjeta-clara);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    color: var(--texto-claro);
+    font-size: 0.95rem;
+}
+
+form input:focus, form select:focus { outline: 2px solid var(--azul); }
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+form button[type="submit"] {
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    background: var(--azul);
+    color: white;
+    font-size: 1rem;
+}
+
+form button[type="submit"]:hover { background: #2563eb; }
+
+.mensaje-error { color: var(--rojo); margin-top: 14px; font-size: 0.88rem; text-align: center; }
+.mensaje-exito { color: var(--verde); margin-top: 14px; font-size: 0.88rem; text-align: center; }
+
+.link-secundario { text-align: center; margin-top: 20px; color: var(--texto-apagado); font-size: 0.88rem; }
+.link-secundario a { color: var(--azul); text-decoration: none; }
+
+/* ===== Dashboard layout ===== */
+.dashboard { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 240px;
+    background: var(--bg-tarjeta);
+    border-right: 1px solid var(--borde);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 { font-size: 1.2rem; margin-bottom: 30px; }
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    background: transparent;
+    color: var(--texto-apagado);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.nav-btn:hover { background: var(--bg-tarjeta-clara); color: var(--texto-claro); }
+.nav-btn.activo { background: var(--azul); color: white; }
+
+.usuario-info {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde);
+}
+
+#usuarioNombre { font-weight: 600; font-size: 0.9rem; }
+
+.badge-rol {
+    display: inline-block;
+    margin: 6px 0 14px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    background: var(--bg-tarjeta-clara);
+    color: var(--amarillo);
+    text-transform: uppercase;
+}
+
+#btnLogout {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-tarjeta-clara);
+    color: var(--texto-claro);
+    font-size: 0.85rem;
+}
+#btnLogout:hover { background: var(--rojo); }
+
+/* ===== Contenido / módulos ===== */
+.contenido { flex: 1; padding: 32px 40px; overflow-y: auto; }
+
+.modulo.oculto { display: none; }
+
+.modulo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modulo-header h1 { font-size: 1.5rem; }
+
+.btn-primario {
+    background: var(--azul);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+.btn-primario:hover { background: #2563eb; }
+
+.btn-secundario {
+    background: var(--bg-tarjeta-clara);
+    color: var(--texto-claro);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.buscador {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    color: var(--texto-claro);
+    font-size: 0.95rem;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-tarjeta);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tabla th, .tabla td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+    font-size: 0.9rem;
+}
+
+.tabla th { background: var(--bg-tarjeta-clara); color: var(--texto-apagado); text-transform: uppercase; font-size: 0.75rem; }
+
+.tabla tbody tr:hover { background: rgba(59, 130, 246, 0.06); }
+
+.btn-icono {
+    padding: 6px 12px;
+    margin-right: 6px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    color: white;
+}
+.btn-editar { background: var(--amarillo); color: #1a1300; }
+.btn-eliminar { background: var(--rojo); }
+.btn-eliminar:disabled, .btn-eliminar.oculto { display: none; }
+
+.sin-resultados { text-align: center; color: var(--texto-apagado); padding: 20px !important; }
+
+/* ===== Modal ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal.oculto { display: none; }
+
+.modal-contenido {
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 28px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.modal-contenido h2 { margin-bottom: 18px; }
+
+.modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .dashboard { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .contenido { padding: 20px; }
+}

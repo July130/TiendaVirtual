@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda Virtual - Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Barra lateral -->
+        <aside class="sidebar">
+            <h2>🛒 Tienda Virtual</h2>
+            <nav>
+                <button class="nav-btn activo" data-modulo="productos">📦 Productos</button>
+                <button class="nav-btn" data-modulo="clientes">👤 Clientes</button>
+                <button class="nav-btn" data-modulo="pedidos">🧾 Pedidos</button>
+            </nav>
+            <div class="usuario-info">
+                <p id="usuarioNombre">—</p>
+                <span id="usuarioRol" class="badge-rol">—</span>
+                <button id="btnLogout">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="contenido">
+
+            <!-- ===== MÓDULO PRODUCTOS ===== -->
+            <section id="modulo-productos" class="modulo">
+                <div class="modulo-header">
+                    <h1>Productos</h1>
+                    <button class="btn-primario" id="btnNuevoProducto">+ Nuevo producto</button>
+                </div>
+
+                <input type="text" class="buscador" id="buscarProductos"
+                       placeholder="🔍 Buscar producto por nombre, categoría o descripción...">
+
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Nombre</th><th>Descripción</th><th>Precio</th>
+                            <th>Stock</th><th>Categoría</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProductos"></tbody>
+                </table>
+            </section>
+
+            <!-- ===== MÓDULO CLIENTES ===== -->
+            <section id="modulo-clientes" class="modulo oculto">
+                <div class="modulo-header">
+                    <h1>Clientes</h1>
+                    <button class="btn-primario" id="btnNuevoCliente">+ Nuevo cliente</button>
+                </div>
+
+                <input type="text" class="buscador" id="buscarClientes"
+                       placeholder="🔍 Buscar cliente por nombre, email o teléfono...">
+
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th>
+                            <th>Dirección</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaClientes"></tbody>
+                </table>
+            </section>
+
+            <!-- ===== MÓDULO PEDIDOS ===== -->
+            <section id="modulo-pedidos" class="modulo oculto">
+                <div class="modulo-header">
+                    <h1>Pedidos</h1>
+                    <button class="btn-primario" id="btnNuevoPedido">+ Nuevo pedido</button>
+                </div>
+
+                <input type="text" class="buscador" id="buscarPedidos"
+                       placeholder="🔍 Buscar pedido por cliente o estado...">
+
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Cliente</th><th>Fecha</th><th>Total</th>
+                            <th>Estado</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPedidos"></tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== MODAL genérico para crear/editar ===== -->
+    <div id="modal" class="modal oculto">
+        <div class="modal-contenido">
+            <h2 id="modalTitulo">Nuevo</h2>
+            <form id="modalForm"></form>
+            <div class="modal-acciones">
+                <button type="button" id="btnCancelarModal" class="btn-secundario">Cancelar</button>
+                <button type="submit" form="modalForm" class="btn-primario">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/clientes.js"></script>
+    <script src="js/pedidos.js"></script>
+</body>
+</html>
